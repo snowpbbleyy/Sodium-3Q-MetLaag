@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Guess The Celebrity</title>
+    <meta charset="UTF-8">
+    <meta name="author" content="Adrielle Niv">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        
+        #splash {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.pinimg.com/736x/45/6f/be/456fbe63cb4c15127a2918bf32ff3a0d.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #splash button {
+             
+             position: absolute;         
+             bottom: 20px;               
+             left: 50%;                  
+             transform: translateX(-50%); 
+             padding: 15px 30px;
+             font-size: 18px;
+             cursor: pointer;
+             background-color: rgba(0,0,0,0.6);
+             color: white;
+             border: none;
+             border-radius: 5px;
+
+        }
+
+
+        
+        #game {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.pinimg.com/736x/02/ce/ab/02ceabd6477fc32ce66c297fb5cca13e.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .mode-buttons button,
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #celebrityImage {
+            display: none;
+            max-width: 300px;
+            margin-top: 20px;
+            border-radius: 10px;
+            border: 3px solid white;
+        }
+
+        #question, #clue, #message, #finishMessage {
+            text-shadow: 2px 2px 4px black;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash">
+        <button onclick="startGame()">Next</button>
+    </div>
+
+    <!-- Game Container -->
+    <div id="game" class="hidden">
+
+        <div class="mode-buttons">
+            <button onclick="startEasy()">Easy</button>
+            <button onclick="startMedium()">Medium</button>
+            <button onclick="startHard()">Hard</button>
+        </div>
+
+        <hr>
+
+        <p id="question">Please choose a mode to start the game, Thank You !</p>
+        <p id="clue"></p>
+
+        <input type="text" id="answerInput" placeholder="Type Your Answer Here" style="display:none;">
+        <br><br>
+
+        <button onclick="checkAnswer()" id="submitBtn" style="display:none;">Submit</button>
+        <button onclick="tryAgain()" id="tryBtn" style="display:none;">Try Again</button>
+
+        <img id="celebrityImage" src="" alt="Celebrity">
+        <br>
+        <button onclick="nextQuestion()" id="nextBtn" style="display:none;">Next Question</button>
+
+        <h2 id="finishMessage" style="display:none;">FINISHED!</h2>
+        <button onclick="restartGame()" id="restartBtn" style="display:none;">Play Again</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
